@@ -1,0 +1,10 @@
+,f1,f1,f1,f1,auc,auc,auc,auc
+group,heldout_mean,in_dist,unseen_llm_nano,unseen_llm_qwen,heldout_mean,in_dist,unseen_llm_nano,unseen_llm_qwen
+variant,,,,,,,,
+"full model (v3, LR fusion)",0.155,0.795,0.587,0.061,0.535,0.876,0.947,0.73
+- text score,0.141,0.798,0.502,0.046,0.494,0.872,0.877,0.492
+- consistency XGB score,0.315,0.68,0.419,0.101,0.681,0.777,0.843,0.928
+- anomaly score,0.132,0.796,0.598,0.061,0.498,0.875,0.955,0.727
+text only via fusion,0.15,0.534,0.555,0.129,0.505,0.646,1.0,0.99
+v2: XGB stacker on all features,0.147,0.803,0.539,0.036,0.529,0.882,0.911,0.517
+v1: v2 + text model trained on all labels,0.153,0.805,0.513,0.05,0.524,0.882,0.892,0.526

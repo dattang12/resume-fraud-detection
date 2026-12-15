@@ -1,0 +1,812 @@
+{
+ "raw_resumes": 2484,
+ "raw_categories": 24,
+ "real_kept": 2483,
+ "dropped_short": 1,
+ "counts": {
+  "real": 2483,
+  "llm_gpt": 600,
+  "date_overlap": 450,
+  "title_inflation": 450,
+  "skill_mismatch": 450,
+  "dup_description": 450,
+  "claim_inflation": 450,
+  "llm_nano": 300,
+  "llm_qwen": 31
+ },
+ "total": 5664,
+ "median_chars_real": 5886.0,
+ "parse_jobs_total": 11014,
+ "parse_bad_title_frac": 0.0562,
+ "parse_no_job_frac": 0.033,
+ "n_consistency_features": 20,
+ "consistency_features": [
+  "n_jobs",
+  "career_span_yrs",
+  "max_overlap_mo",
+  "n_overlaps",
+  "max_gap_mo",
+  "bad_dates",
+  "latest_level",
+  "max_level_jump",
+  "level_vs_span",
+  "prior_max_level",
+  "has_claim",
+  "claim_gap_yrs",
+  "edu_to_first_job_yrs",
+  "max_desc_jaccard",
+  "empty_desc_frac",
+  "n_skills",
+  "skill_unsupported_frac",
+  "skill_min_sim",
+  "skill_low_sim_n",
+  "skill_mean_sim"
+ ],
+ "n_stylometry_features": 11,
+ "text_model_dims": 779,
+ "anomaly_features": [
+  "max_overlap_mo",
+  "n_overlaps",
+  "max_gap_mo",
+  "bad_dates",
+  "max_level_jump",
+  "level_vs_span",
+  "latest_level",
+  "claim_gap_yrs",
+  "max_desc_jaccard",
+  "skill_low_sim_n",
+  "skill_unsupported_frac",
+  "edu_to_first_job_yrs"
+ ],
+ "real_overlap_ge6_frac": 0.305,
+ "fold_train_test_sizes": {
+  "train_total": [
+   4531,
+   4531,
+   4531,
+   4531,
+   4532
+  ],
+  "test_total": [
+   1133,
+   1133,
+   1133,
+   1133,
+   1132
+  ]
+ },
+ "in_dist_table": [
+  {
+   "model": "tfidf_lr",
+   "precision": 0.913,
+   "recall": 0.496,
+   "accuracy": 0.691,
+   "f1": 0.643,
+   "auc": 0.762,
+   "fpr": 0.061,
+   "f1_fold_mean": 0.643,
+   "f1_fold_sd": 0.027,
+   "auc_fold_mean": 0.762,
+   "auc_fold_sd": 0.019
+  },
+  {
+   "model": "rules",
+   "precision": 0.77,
+   "recall": 0.246,
+   "accuracy": 0.535,
+   "f1": 0.373,
+   "auc": 0.576,
+   "fpr": 0.094,
+   "f1_fold_mean": 0.367,
+   "f1_fold_sd": 0.088,
+   "auc_fold_mean": 0.576,
+   "auc_fold_sd": 0.025
+  },
+  {
+   "model": "anomaly",
+   "precision": 0.769,
+   "recall": 0.136,
+   "accuracy": 0.492,
+   "f1": 0.231,
+   "auc": 0.591,
+   "fpr": 0.052,
+   "f1_fold_mean": 0.231,
+   "f1_fold_sd": 0.014,
+   "auc_fold_mean": 0.591,
+   "auc_fold_sd": 0.006
+  },
+  {
+   "model": "consistency",
+   "precision": 0.869,
+   "recall": 0.739,
+   "accuracy": 0.791,
+   "f1": 0.799,
+   "auc": 0.872,
+   "fpr": 0.143,
+   "f1_fold_mean": 0.799,
+   "f1_fold_sd": 0.013,
+   "auc_fold_mean": 0.872,
+   "auc_fold_sd": 0.007
+  },
+  {
+   "model": "text",
+   "precision": 0.999,
+   "recall": 0.293,
+   "accuracy": 0.603,
+   "f1": 0.453,
+   "auc": 0.648,
+   "fpr": 0.0,
+   "f1_fold_mean": 0.453,
+   "f1_fold_sd": 0.015,
+   "auc_fold_mean": 0.648,
+   "auc_fold_sd": 0.01
+  },
+  {
+   "model": "combined",
+   "precision": 0.875,
+   "recall": 0.729,
+   "accuracy": 0.789,
+   "f1": 0.795,
+   "auc": 0.876,
+   "fpr": 0.133,
+   "f1_fold_mean": 0.795,
+   "f1_fold_sd": 0.011,
+   "auc_fold_mean": 0.876,
+   "auc_fold_sd": 0.006
+  }
+ ],
+ "f1_combined_minus_tfidf_points": 15.2,
+ "f1_combined_minus_xgb_points": -0.4,
+ "auc_combined_minus_xgb": 0.004,
+ "unrounded_f1_combined_xgb_tfidf": [
+  0.7954038758360487,
+  0.7989130434782609,
+  0.6430462227652209
+ ],
+ "unrounded_auc_combined_xgb": [
+  0.8758028659645097,
+  0.872062942184788
+ ],
+ "per_fold_f1_combined_minus_xgb": [
+  0.0044,
+  -0.001,
+  -0.0083,
+  -0.0077,
+  -0.0051
+ ],
+ "per_fold_auc_combined_minus_xgb": [
+  0.0043,
+  0.0044,
+  0.0053,
+  -0.0001,
+  0.0047
+ ],
+ "recall_by_type_combined": {
+  "date_overlap": 0.356,
+  "title_inflation": 0.776,
+  "skill_mismatch": 0.122,
+  "dup_description": 0.953,
+  "claim_inflation": 0.882,
+  "llm_gpt": 1.0,
+  "llm_nano": 0.997,
+  "llm_qwen": 0.968
+ },
+ "recall_by_type_text": {
+  "date_overlap": 0.0,
+  "title_inflation": 0.0,
+  "skill_mismatch": 0.0,
+  "dup_description": 0.0022,
+  "claim_inflation": 0.0022,
+  "llm_gpt": 1.0,
+  "llm_nano": 1.0,
+  "llm_qwen": 0.9677
+ },
+ "heldout_mean": {
+  "f1": {
+   "anomaly": 0.25,
+   "combined": 0.155,
+   "consistency": 0.144,
+   "rules": 0.323,
+   "text": 0.002,
+   "tfidf_lr": 0.074
+  },
+  "auc": {
+   "anomaly": 0.718,
+   "combined": 0.535,
+   "consistency": 0.496,
+   "rules": 0.62,
+   "text": 0.503,
+   "tfidf_lr": 0.499
+  }
+ },
+ "heldout_supervised_auc_range": [
+  0.464,
+  0.572
+ ],
+ "heldout_supervised_auc_min_row": {
+  "scenario": "holdout_claim_inflation",
+  "model": "consistency",
+  "auc": 0.464005906833132
+ },
+ "heldout_supervised_auc_max_row": {
+  "scenario": "holdout_dup_description",
+  "model": "combined",
+  "auc": 0.5718821318297759
+ },
+ "heldout_auc_anomaly_rules": {
+  "anomaly": {
+   "holdout_claim_inflation": 0.834,
+   "holdout_date_overlap": 0.669,
+   "holdout_dup_description": 0.722,
+   "holdout_skill_mismatch": 0.556,
+   "holdout_title_inflation": 0.81
+  },
+  "rules": {
+   "holdout_claim_inflation": 0.893,
+   "holdout_date_overlap": 0.51,
+   "holdout_dup_description": 0.661,
+   "holdout_skill_mismatch": 0.497,
+   "holdout_title_inflation": 0.538
+  }
+ },
+ "unseen_llm_nano": {
+  "tfidf_lr": {
+   "precision": 0.654,
+   "recall": 0.993,
+   "f1": 0.788,
+   "auc": 0.997,
+   "fpr_real": 0.064
+  },
+  "rules": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.453,
+   "fpr_real": 0.094
+  },
+  "anomaly": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.13,
+   "fpr_real": 0.052
+  },
+  "consistency": {
+   "precision": 0.378,
+   "recall": 0.747,
+   "f1": 0.502,
+   "auc": 0.878,
+   "fpr_real": 0.149
+  },
+  "text": {
+   "precision": 1.0,
+   "recall": 0.81,
+   "f1": 0.895,
+   "auc": 1.0,
+   "fpr_real": 0.0
+  },
+  "combined": {
+   "precision": 0.435,
+   "recall": 0.907,
+   "f1": 0.587,
+   "auc": 0.947,
+   "fpr_real": 0.143
+  }
+ },
+ "unseen_llm_qwen": {
+  "tfidf_lr": {
+   "precision": 0.178,
+   "recall": 0.968,
+   "f1": 0.3,
+   "auc": 0.989,
+   "fpr_real": 0.056
+  },
+  "rules": {
+   "precision": 0.013,
+   "recall": 0.097,
+   "f1": 0.022,
+   "auc": 0.501,
+   "fpr_real": 0.094
+  },
+  "anomaly": {
+   "precision": 0.008,
+   "recall": 0.032,
+   "f1": 0.012,
+   "auc": 0.363,
+   "fpr_real": 0.052
+  },
+  "consistency": {
+   "precision": 0.024,
+   "recall": 0.29,
+   "f1": 0.045,
+   "auc": 0.489,
+   "fpr_real": 0.145
+  },
+  "text": {
+   "precision": 1.0,
+   "recall": 0.452,
+   "f1": 0.622,
+   "auc": 0.99,
+   "fpr_real": 0.0
+  },
+  "combined": {
+   "precision": 0.034,
+   "recall": 0.355,
+   "f1": 0.061,
+   "auc": 0.73,
+   "fpr_real": 0.127
+  }
+ },
+ "unseen_llm_nano_text_f1_folds": [
+  0.915,
+  0.847,
+  0.879,
+  0.898,
+  0.932
+ ],
+ "ablation": "{('f1', 'heldout'): {'- anomaly score': 0.132, '- consistency XGB score': 0.315, '- text score': 0.141, 'full model (v3, LR fusion)': 0.155, 'text only via fusion': 0.15, 'v1: v2 + text model trained on all labels': 0.153, 'v2: XGB stacker on all features': 0.147}, ('f1', 'in_dist'): {'- anomaly score': 0.796, '- consistency XGB score': 0.68, '- text score': 0.798, 'full model (v3, LR fusion)': 0.795, 'text only via fusion': 0.534, 'v1: v2 + text model trained on all labels': 0.805, 'v2: XGB stacker on all features': 0.803}, ('f1', 'unseen_llm_nano'): {'- anomaly score': 0.598, '- consistency XGB score': 0.419, '- text score': 0.502, 'full model (v3, LR fusion)': 0.587, 'text only via fusion': 0.555, 'v1: v2 + text model trained on all labels': 0.513, 'v2: XGB stacker on all features': 0.539}, ('f1', 'unseen_llm_qwen'): {'- anomaly score': 0.061, '- consistency XGB score': 0.101, '- text score': 0.046, 'full model (v3, LR fusion)': 0.061, 'text only via fusion': 0.129, 'v1: v2 + text model trained on all labels': 0.05, 'v2: XGB stacker on all features': 0.036}, ('auc', 'heldout'): {'- anomaly score': 0.498, '- consistency XGB score': 0.681, '- text score': 0.494, 'full model (v3, LR fusion)': 0.535, 'text only via fusion': 0.505, 'v1: v2 + text model trained on all labels': 0.524, 'v2: XGB stacker on all features': 0.529}, ('auc', 'in_dist'): {'- anomaly score': 0.875, '- consistency XGB score': 0.777, '- text score': 0.872, 'full model (v3, LR fusion)': 0.876, 'text only via fusion': 0.646, 'v1: v2 + text model trained on all labels': 0.882, 'v2: XGB stacker on all features': 0.882}, ('auc', 'unseen_llm_nano'): {'- anomaly score': 0.955, '- consistency XGB score': 0.843, '- text score': 0.877, 'full model (v3, LR fusion)': 0.947, 'text only via fusion': 1.0, 'v1: v2 + text model trained on all labels': 0.892, 'v2: XGB stacker on all features': 0.911}, ('auc', 'unseen_llm_qwen'): {'- anomaly score': 0.727, '- consistency XGB score': 0.928, '- text score': 0.492, 'full model (v3, LR fusion)': 0.73, 'text only via fusion': 0.99, 'v1: v2 + text model trained on all labels': 0.526, 'v2: XGB stacker on all features': 0.517}}",
+ "safety_net": "{('f1', 'heldout'): {'combined': 0.155, 'combined OR anomaly>=0.97 (post-hoc)': 0.22}, ('f1', 'in_dist'): {'combined': 0.795, 'combined OR anomaly>=0.97 (post-hoc)': 0.795}, ('f1', 'unseen_llm_nano'): {'combined': 0.587, 'combined OR anomaly>=0.97 (post-hoc)': 0.565}, ('f1', 'unseen_llm_qwen'): {'combined': 0.061, 'combined OR anomaly>=0.97 (post-hoc)': 0.055}, ('fpr_real', 'heldout'): {'combined': 0.119, 'combined OR anomaly>=0.97 (post-hoc)': 0.136}, ('fpr_real', 'in_dist'): {'combined': 0.133, 'combined OR anomaly>=0.97 (post-hoc)': 0.148}, ('fpr_real', 'unseen_llm_nano'): {'combined': 0.143, 'combined OR anomaly>=0.97 (post-hoc)': 0.157}, ('fpr_real', 'unseen_llm_qwen'): {'combined': 0.127, 'combined OR anomaly>=0.97 (post-hoc)': 0.144}}",
+ "v1_text_unseen_nano_f1": 0.458,
+ "v1_text_in_dist_fpr": 0.259,
+ "fusion_weights_fold0": {
+  "text": 0.127,
+  "consistency": 0.729,
+  "anomaly": 0.09
+ },
+ "shap_top4_fold0": {
+  "claim_gap_yrs": 0.542,
+  "max_desc_jaccard": 0.476,
+  "n_skills": 0.459,
+  "latest_level": 0.355
+ },
+ "overfit": {
+  "Combined": {
+   "train_auc": 0.942,
+   "test_auc": 0.876,
+   "gap": 0.066
+  },
+  "Consistency XGB": {
+   "train_auc": 0.948,
+   "test_auc": 0.872,
+   "gap": 0.076
+  },
+  "Consistency anomaly": {
+   "train_auc": 0.592,
+   "test_auc": 0.591,
+   "gap": 0.001
+  },
+  "Rules only (baseline)": {
+   "train_auc": 0.577,
+   "test_auc": 0.576,
+   "gap": 0.001
+  },
+  "TF-IDF + LR (baseline)": {
+   "train_auc": 0.917,
+   "test_auc": 0.762,
+   "gap": 0.154
+  },
+  "Text (DistilBERT+style)": {
+   "train_auc": 0.648,
+   "test_auc": 0.648,
+   "gap": 0.0
+  }
+ },
+ "humanized_nano": "{('recall', 'humanized'): {'Combined': 0.743, 'Consistency XGB': 0.54, 'Consistency anomaly': 0.0, 'Rules only (baseline)': 0.013, 'TF-IDF + LR (baseline)': 0.99, 'Text (DistilBERT+style)': 0.46}, ('recall', 'original'): {'Combined': 0.907, 'Consistency XGB': 0.747, 'Consistency anomaly': 0.0, 'Rules only (baseline)': 0.0, 'TF-IDF + LR (baseline)': 0.993, 'Text (DistilBERT+style)': 0.81}, ('auc', 'humanized'): {'Combined': 0.889, 'Consistency XGB': 0.783, 'Consistency anomaly': 0.245, 'Rules only (baseline)': 0.46, 'TF-IDF + LR (baseline)': 0.994, 'Text (DistilBERT+style)': 0.997}, ('auc', 'original'): {'Combined': 0.947, 'Consistency XGB': 0.878, 'Consistency anomaly': 0.13, 'Rules only (baseline)': 0.453, 'TF-IDF + LR (baseline)': 0.997, 'Text (DistilBERT+style)': 1.0}, ('f1', 'humanized'): {'Combined': 0.509, 'Consistency XGB': 0.39, 'Consistency anomaly': 0.0, 'Rules only (baseline)': 0.015, 'TF-IDF + LR (baseline)': 0.787, 'Text (DistilBERT+style)': 0.63}, ('f1', 'original'): {'Combined': 0.587, 'Consistency XGB': 0.502, 'Consistency anomaly': 0.0, 'Rules only (baseline)': 0.0, 'TF-IDF + LR (baseline)': 0.788, 'Text (DistilBERT+style)': 0.895}}",
+ "fpr_by_category_combined": {
+  "BUSINESS-DEVELOPMENT": {
+   "n": 119,
+   "fpr_combined": 0.227,
+   "fpr_text": 0.0
+  },
+  "HEALTHCARE": {
+   "n": 115,
+   "fpr_combined": 0.191,
+   "fpr_text": 0.0
+  },
+  "TEACHER": {
+   "n": 102,
+   "fpr_combined": 0.186,
+   "fpr_text": 0.0
+  },
+  "DIGITAL-MEDIA": {
+   "n": 96,
+   "fpr_combined": 0.177,
+   "fpr_text": 0.0
+  },
+  "AGRICULTURE": {
+   "n": 63,
+   "fpr_combined": 0.159,
+   "fpr_text": 0.0
+  },
+  "INFORMATION-TECHNOLOGY": {
+   "n": 120,
+   "fpr_combined": 0.15,
+   "fpr_text": 0.008
+  },
+  "SALES": {
+   "n": 116,
+   "fpr_combined": 0.147,
+   "fpr_text": 0.0
+  },
+  "HR": {
+   "n": 110,
+   "fpr_combined": 0.145,
+   "fpr_text": 0.0
+  },
+  "FITNESS": {
+   "n": 117,
+   "fpr_combined": 0.145,
+   "fpr_text": 0.0
+  },
+  "APPAREL": {
+   "n": 97,
+   "fpr_combined": 0.144,
+   "fpr_text": 0.0
+  },
+  "CONSTRUCTION": {
+   "n": 112,
+   "fpr_combined": 0.134,
+   "fpr_text": 0.0
+  },
+  "DESIGNER": {
+   "n": 107,
+   "fpr_combined": 0.131,
+   "fpr_text": 0.0
+  },
+  "FINANCE": {
+   "n": 118,
+   "fpr_combined": 0.127,
+   "fpr_text": 0.0
+  },
+  "BANKING": {
+   "n": 115,
+   "fpr_combined": 0.122,
+   "fpr_text": 0.0
+  },
+  "CONSULTANT": {
+   "n": 115,
+   "fpr_combined": 0.122,
+   "fpr_text": 0.0
+  },
+  "ADVOCATE": {
+   "n": 118,
+   "fpr_combined": 0.119,
+   "fpr_text": 0.0
+  },
+  "CHEF": {
+   "n": 118,
+   "fpr_combined": 0.119,
+   "fpr_text": 0.0
+  },
+  "PUBLIC-RELATIONS": {
+   "n": 111,
+   "fpr_combined": 0.108,
+   "fpr_text": 0.0
+  },
+  "AVIATION": {
+   "n": 117,
+   "fpr_combined": 0.094,
+   "fpr_text": 0.0
+  },
+  "ARTS": {
+   "n": 103,
+   "fpr_combined": 0.087,
+   "fpr_text": 0.0
+  },
+  "ACCOUNTANT": {
+   "n": 118,
+   "fpr_combined": 0.085,
+   "fpr_text": 0.0
+  },
+  "AUTOMOBILE": {
+   "n": 36,
+   "fpr_combined": 0.083,
+   "fpr_text": 0.0
+  },
+  "ENGINEERING": {
+   "n": 118,
+   "fpr_combined": 0.076,
+   "fpr_text": 0.0
+  },
+  "BPO": {
+   "n": 22,
+   "fpr_combined": 0.0,
+   "fpr_text": 0.0
+  }
+ },
+ "explanations_auto": "19 of 25 fakes; 5 real in sample of 30",
+ "explanation_examples": [
+  "latest_level = 5.00 (more extreme than 97% of real resumes) | jump from 'Teachers Associate' (level 1) to 'Chief Master Teacher Officer' (level 5) after 11.1 yrs (more extreme than 99% of real resumes)",
+  "claims 26 years of experience; listed jobs span 12.5 years (more extreme than 100% of real resumes) | n_overlaps = 16.00 (more extreme than 100% of real resumes)",
+  "n_skills = 7.00 | latest_level = 5.00 (more extreme than 97% of real resumes) | writing resembles LLM-generated text (P=1.00)",
+  "n_skills = 7.00 | skill_mean_sim = 0.45 | writing resembles LLM-generated text (P=1.00)"
+ ],
+ "failure_cases": [
+  {
+   "kind": "false positive (real flagged)",
+   "what_the_features_saw": "claims 22 years of experience; listed jobs span 10.5 years | descriptions of 'Manager Airfield Fire & Emergency Services Officer' and 'Airfield Fire & Emergency Services Officer' are 2% identical | skills unrelated to the described experience: microsoft word, 07/2010, 02/2015, the help, day, all health"
+  },
+  {
+   "kind": "false positive (real flagged)",
+   "what_the_features_saw": "claims 20 years of experience; listed jobs span 10.5 years | skills unrelated to the described experience: excel spreadsheets, meticulous attention to detail, self-directed"
+  },
+  {
+   "kind": "false positive (real flagged)",
+   "what_the_features_saw": "'Sous Chef' and 'Lead Expeditor/Customer Service Rep' overlap by 12 months | claims 29 years of experience; listed jobs span 9.3 years | descriptions of 'Executive Chef' and 'Sous Chef' are 2% identical"
+  },
+  {
+   "kind": "false positive (real flagged)",
+   "what_the_features_saw": "claims 35 years of experience; listed jobs span 16.7 years | descriptions of 'Accountant' and 'Senior Accountant' are 1% identical | skills unrelated to the described experience: variance explanations"
+  },
+  {
+   "kind": "false positive (real flagged)",
+   "what_the_features_saw": "'Chef' and 'First-Cook' overlap by 1 months | jump from 'Chef' (level 2) to 'Owner/Chef' (level 5) after 4.8 yrs | claims 15 years of experience; listed jobs span 7.8 years"
+  },
+  {
+   "kind": "false positive (real flagged)",
+   "what_the_features_saw": "'Human Resource Consultant' and 'Human Resources Consultant' overlap by 2 months | jump from 'Associate People Svcs Officer' (level 2) to 'HR Partner' (level 5) after 16.8 yrs | descriptions of 'Human Resource Consultant' and 'Human Resources Consultant' are 100% identical"
+  },
+  {
+   "kind": "false negative (Date overlap)",
+   "what_the_features_saw": "'Inventory Control Manager' now starts Feb 2007, overlapping 'Accounting Manager' by 11 months  ||  'Inventory Control Manager' and 'Accounting Manager' overlap by 11 months | descriptions of 'Accountant' and 'Inventory Control Manager' are 1% identical"
+  },
+  {
+   "kind": "false negative (Date overlap)",
+   "what_the_features_saw": "'Assistant Manager' now starts Jul 2011, overlapping 'Sales Associate- Designer & Salon Shoes' by 9 months  ||  'Assistant Manager' and 'Sales Associate- Designer & Salon Shoes' overlap by 9 months | descriptions of 'Assistant Manager' and 'Assistant VP' are 1% identical"
+  },
+  {
+   "kind": "false negative (Skill mismatch)",
+   "what_the_features_saw": "skills from teacher injected: ieps knowledge, individualized care, disabilities, social skills  ||  "
+  },
+  {
+   "kind": "false negative (Skill mismatch)",
+   "what_the_features_saw": "skills from designer injected: maya, css3, interior design, space planning  ||  descriptions of 'Jamaica- Planning Technician' and 'National Environment and Planning Agency, Jamaica- Planning Technician' are 57% identical | skills unrelated to the described experience: css3, basis"
+  },
+  {
+   "kind": "false negative (Title inflation)",
+   "what_the_features_saw": "most recent title changed from 'Engineering assistant' to 'Head of Engineering' (1.0 yrs tenure, prior titles junior)  ||  descriptions of 'Receptionist' and 'Receptionist' are 12% identical | skills unrelated to the described experience: pick"
+  },
+  {
+   "kind": "false negative (Title inflation)",
+   "what_the_features_saw": "most recent title changed from 'Sr.Tooling Designer' to 'Executive Director, Tooling Designer' (8.5 yrs tenure, prior titles junior)  ||  descriptions of 'Mechanical Design Engineer' and 'Mechanical Design Engineer' are 14% identical | skills unrelated to the described experience: interpersonal skills"
+  }
+ ],
+ "data_examples": [
+  {
+   "type": "Date overlap",
+   "real_excerpt": "entative | Company Name - City , State | 03/2019 - 09/2019 Gathered information from clients to create solutions tha",
+   "corrupted_excerpt": "entative | Company Name - City , State | Jan 2016 - 09/2019 Gathered information from clients to create solutions tha",
+   "change_log": "'' now starts Jan 2016, overlapping '' by 26 months"
+  },
+  {
+   "type": "Title inflation",
+   "real_excerpt": "CONTRACT ACCOUNTANT Summary More than ten years of progressive expe",
+   "corrupted_excerpt": "HEAD OF CONTRACT ACCOUNTANT Summary More than ten years of progressive expe",
+   "change_log": "most recent title changed from 'Contract Accountant' to 'Head of Contract Accountant' (4.5 yrs tenure, prior titles junior)"
+  },
+  {
+   "type": "Skill mismatch",
+   "real_excerpt": "cing improved business performance. Highlights Financial system assessment and implementation Business process improvement",
+   "corrupted_excerpt": "cing improved business performance. Highlights On-Boarding Human Resources Consultant Hris Technologies Ats Sr. Hr Consultant Financial system assessment and implementation Business process improvement",
+   "change_log": "skills from hr injected: on-boarding, human resources consultant, hris technologies, ats, sr. hr consultant"
+  },
+  {
+   "type": "Duplicated desc.",
+   "real_excerpt": ", State Sales Associate 01/2015 to 10/2015 Actively acknowledged, greeted and assisted customers in the store. Provided accur",
+   "corrupted_excerpt": ", State Sales Associate 01/2015 to 10/2015 Daily job responsibility preformed through out the work shift include delegate dai",
+   "change_log": "description of 'Sales Associate' replaced by that of 'Sales Associate/Key Cashier Lead'"
+  },
+  {
+   "type": "Claim inflation",
+   "real_excerpt": "\uff0d City , State Self-motivated leader with over 8 years of experience in emergency medicine and health care. Self-starter who i",
+   "corrupted_excerpt": "\uff0d City , State Self-motivated leader with over 18 years of experience in emergency medicine and health care. Self-starter who i",
+   "change_log": "claims 18+ years of experience but timeline spans 7.3 years"
+  },
+  {
+   "type": "LLM: GPT-4o-mini",
+   "real_excerpt": NaN,
+   "corrupted_excerpt": "STYLIST Summary Highly creative and detail-oriented Stylist with over seven years of experience in the apparel industry. Adept at crafting unique looks that enhance client individuality while staying on-trend. Proven track record of driving sales through effective styling and customer engagement techniques. Passionate about fashion and committed to providing exceptional service. Highlight",
+   "change_log": "fully generated"
+  }
+ ],
+ "n_skills_by_type": {
+  "claim_inflation": {
+   "mean": 37.19,
+   "std": 64.54,
+   "min": 0.0,
+   "50%": 16.0,
+   "max": 675.0
+  },
+  "date_overlap": {
+   "mean": 38.97,
+   "std": 60.41,
+   "min": 0.0,
+   "50%": 16.5,
+   "max": 570.0
+  },
+  "dup_description": {
+   "mean": 35.98,
+   "std": 47.12,
+   "min": 0.0,
+   "50%": 18.0,
+   "max": 290.0
+  },
+  "llm_gpt": {
+   "mean": 6.66,
+   "std": 0.52,
+   "min": 5.0,
+   "50%": 7.0,
+   "max": 8.0
+  },
+  "llm_nano": {
+   "mean": 7.06,
+   "std": 0.37,
+   "min": 6.0,
+   "50%": 7.0,
+   "max": 9.0
+  },
+  "llm_qwen": {
+   "mean": 4.39,
+   "std": 0.8,
+   "min": 3.0,
+   "50%": 5.0,
+   "max": 6.0
+  },
+  "real": {
+   "mean": 38.34,
+   "std": 59.26,
+   "min": 0.0,
+   "50%": 17.0,
+   "max": 721.0
+  },
+  "skill_mismatch": {
+   "mean": 42.97,
+   "std": 53.15,
+   "min": 4.0,
+   "50%": 22.5,
+   "max": 324.0
+  },
+  "title_inflation": {
+   "mean": 28.45,
+   "std": 38.97,
+   "min": 0.0,
+   "50%": 15.0,
+   "max": 267.0
+  }
+ },
+ "anomaly_auc_nano": 0.13,
+ "anomaly_pct_median_real_vs_nano": [
+  0.504,
+  0.078
+ ],
+ "anomaly_pct_mean_real_vs_nano": [
+  0.501,
+  0.13
+ ],
+ "anomaly_frac_ge95_real_vs_nano": [
+  0.052,
+  0.0
+ ],
+ "anomaly_investigation": [
+  {
+   "feature": "max_overlap_mo",
+   "real_mean": 11.574,
+   "nano_mean": 0.143,
+   "real_at_min_frac": 0.604,
+   "nano_at_or_below_real_min_frac": 0.987,
+   "real_mean_pct": 0.315,
+   "nano_mean_pct": 0.01,
+   "single_feature_auc_nano_vs_real": 0.308
+  },
+  {
+   "feature": "n_overlaps",
+   "real_mean": 0.898,
+   "nano_mean": 0.013,
+   "real_at_min_frac": 0.646,
+   "nano_at_or_below_real_min_frac": 0.987,
+   "real_mean_pct": 0.272,
+   "nano_mean_pct": 0.009,
+   "single_feature_auc_nano_vs_real": 0.328
+  },
+  {
+   "feature": "max_gap_mo",
+   "real_mean": 12.663,
+   "nano_mean": 2.057,
+   "real_at_min_frac": 0.273,
+   "nano_at_or_below_real_min_frac": 0.157,
+   "real_mean_pct": 0.45,
+   "nano_mean_pct": 0.255,
+   "single_feature_auc_nano_vs_real": 0.319
+  },
+  {
+   "feature": "bad_dates",
+   "real_mean": 0.053,
+   "nano_mean": 0.0,
+   "real_at_min_frac": 0.967,
+   "nano_at_or_below_real_min_frac": 1.0,
+   "real_mean_pct": 0.032,
+   "nano_mean_pct": 0.0,
+   "single_feature_auc_nano_vs_real": 0.483
+  },
+  {
+   "feature": "max_level_jump",
+   "real_mean": 0.975,
+   "nano_mean": 0.993,
+   "real_at_min_frac": 0.359,
+   "nano_at_or_below_real_min_frac": 0.177,
+   "real_mean_pct": 0.342,
+   "nano_mean_pct": 0.361,
+   "single_feature_auc_nano_vs_real": 0.535
+  },
+  {
+   "feature": "level_vs_span",
+   "real_mean": 0.181,
+   "nano_mean": 0.169,
+   "real_at_min_frac": 0.052,
+   "nano_at_or_below_real_min_frac": 0.033,
+   "real_mean_pct": 0.497,
+   "nano_mean_pct": 0.499,
+   "single_feature_auc_nano_vs_real": 0.501
+  },
+  {
+   "feature": "latest_level",
+   "real_mean": 2.174,
+   "nano_mean": 2.157,
+   "real_at_min_frac": 0.052,
+   "nano_at_or_below_real_min_frac": 0.033,
+   "real_mean_pct": 0.33,
+   "nano_mean_pct": 0.322,
+   "single_feature_auc_nano_vs_real": 0.496
+  },
+  {
+   "feature": "claim_gap_yrs",
+   "real_mean": -0.547,
+   "nano_mean": -0.088,
+   "real_at_min_frac": 0.0,
+   "nano_at_or_below_real_min_frac": 0.0,
+   "real_mean_pct": 0.162,
+   "nano_mean_pct": 0.163,
+   "single_feature_auc_nano_vs_real": 0.514
+  },
+  {
+   "feature": "max_desc_jaccard",
+   "real_mean": 0.095,
+   "nano_mean": 0.006,
+   "real_at_min_frac": 0.276,
+   "nano_at_or_below_real_min_frac": 0.423,
+   "real_mean_pct": 0.461,
+   "nano_mean_pct": 0.277,
+   "single_feature_auc_nano_vs_real": 0.336
+  },
+  {
+   "feature": "skill_low_sim_n",
+   "real_mean": 3.745,
+   "nano_mean": 0.1,
+   "real_at_min_frac": 0.347,
+   "nano_at_or_below_real_min_frac": 0.92,
+   "real_mean_pct": 0.408,
+   "nano_mean_pct": 0.031,
+   "single_feature_auc_nano_vs_real": 0.198
+  },
+  {
+   "feature": "skill_unsupported_frac",
+   "real_mean": 0.415,
+   "nano_mean": 0.206,
+   "real_at_min_frac": 0.08,
+   "nano_at_or_below_real_min_frac": 0.29,
+   "real_mean_pct": 0.491,
+   "nano_mean_pct": 0.271,
+   "single_feature_auc_nano_vs_real": 0.287
+  },
+  {
+   "feature": "edu_to_first_job_yrs",
+   "real_mean": -0.164,
+   "nano_mean": -1.267,
+   "real_at_min_frac": 0.0,
+   "nano_at_or_below_real_min_frac": 0.0,
+   "real_mean_pct": 0.469,
+   "nano_mean_pct": 0.438,
+   "single_feature_auc_nano_vs_real": 0.451
+  }
+ ]
+}

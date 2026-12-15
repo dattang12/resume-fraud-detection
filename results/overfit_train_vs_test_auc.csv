@@ -1,0 +1,7 @@
+model,train_auc,test_auc,gap
+Combined,0.942,0.876,0.066
+Consistency XGB,0.948,0.872,0.076
+Consistency anomaly,0.592,0.591,0.001
+Rules only (baseline),0.577,0.576,0.001
+TF-IDF + LR (baseline),0.917,0.762,0.154
+Text (DistilBERT+style),0.648,0.648,0.0

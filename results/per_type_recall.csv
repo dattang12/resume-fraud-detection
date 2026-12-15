@@ -1,0 +1,17 @@
+fake_type,TF-IDF + LR (baseline),Rules only (baseline),Consistency anomaly,Consistency XGB,Text (DistilBERT+style),Combined
+Date overlap (in-dist.),0.067,0.113,0.109,0.451,0.0,0.356
+Title inflation (in-dist.),0.56,0.171,0.282,0.809,0.0,0.776
+Skill mismatch (in-dist.),0.078,0.089,0.071,0.142,0.0,0.122
+Duplicated desc. (in-dist.),0.073,0.416,0.156,0.953,0.002,0.953
+Claim inflation (in-dist.),0.662,0.88,0.336,0.882,0.002,0.882
+LLM: GPT-4o-mini (in-dist.),1.0,0.047,0.005,0.998,1.0,1.0
+LLM: GPT-5-nano (in-dist.),1.0,0.0,0.0,0.937,1.0,0.997
+LLM: Qwen2.5-0.5B (in-dist.),1.0,0.097,0.032,0.484,0.968,0.968
+Date overlap (held out),0.047,0.113,0.109,0.109,0.0,0.104
+Title inflation (held out),0.033,0.171,0.282,0.138,0.0,0.151
+Skill mismatch (held out),0.049,0.089,0.071,0.096,0.0,0.082
+Duplicated desc. (held out),0.044,0.416,0.156,0.191,0.002,0.207
+Claim inflation (held out),0.064,0.88,0.336,0.138,0.002,0.16
+LLM: GPT-5-nano (unseen),0.993,0.0,0.0,0.747,0.81,0.907
+LLM: Qwen2.5-0.5B (unseen),0.968,0.097,0.032,0.29,0.452,0.355
+Real resumes: false-positive rate,0.061,0.094,0.052,0.143,0.0,0.133

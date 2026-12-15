@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.env
+.github/modernize/
+data/raw/
+data/*.pkl
+data/*.npy
+data/*_log.txt
+data/*cache*/
+*.key
+*.pem
+*.crt
+*.sqlite
+*.db
+*.docx
+~$*

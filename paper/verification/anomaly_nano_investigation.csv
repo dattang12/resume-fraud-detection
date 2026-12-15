@@ -1,0 +1,13 @@
+feature,real_mean,nano_mean,real_at_min_frac,nano_at_or_below_real_min_frac,real_mean_pct,nano_mean_pct,single_feature_auc_nano_vs_real
+max_overlap_mo,11.574,0.143,0.604,0.987,0.315,0.01,0.308
+n_overlaps,0.898,0.013,0.646,0.987,0.272,0.009,0.328
+max_gap_mo,12.663,2.057,0.273,0.157,0.45,0.255,0.319
+bad_dates,0.053,0.0,0.967,1.0,0.032,0.0,0.483
+max_level_jump,0.975,0.993,0.359,0.177,0.342,0.361,0.535
+level_vs_span,0.181,0.169,0.052,0.033,0.497,0.499,0.501
+latest_level,2.174,2.157,0.052,0.033,0.33,0.322,0.496
+claim_gap_yrs,-0.547,-0.088,0.0,0.0,0.162,0.163,0.514
+max_desc_jaccard,0.095,0.006,0.276,0.423,0.461,0.277,0.336
+skill_low_sim_n,3.745,0.1,0.347,0.92,0.408,0.031,0.198
+skill_unsupported_frac,0.415,0.206,0.08,0.29,0.491,0.271,0.287
+edu_to_first_job_yrs,-0.164,-1.267,0.0,0.0,0.469,0.438,0.451

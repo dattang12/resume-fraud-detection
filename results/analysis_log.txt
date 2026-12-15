@@ -1,0 +1,170 @@
+                                             precision  recall  ...    auc  fpr_real
+model       group                                               ...                 
+anomaly     held-out corruption (mean of 5)      0.371   0.191  ...  0.718     0.052
+            in_dist                              0.769   0.136  ...  0.591     0.052
+            unseen_llm_nano                      0.000   0.000  ...  0.130     0.052
+            unseen_llm_qwen                      0.008   0.032  ...  0.363     0.052
+combined    held-out corruption (mean of 5)      0.174   0.141  ...  0.535     0.119
+            in_dist                              0.875   0.729  ...  0.876     0.133
+            unseen_llm_nano                      0.435   0.907  ...  0.947     0.143
+            unseen_llm_qwen                      0.034   0.355  ...  0.730     0.127
+consistency held-out corruption (mean of 5)      0.156   0.134  ...  0.496     0.131
+            in_dist                              0.869   0.739  ...  0.872     0.143
+            unseen_llm_nano                      0.378   0.747  ...  0.878     0.149
+            unseen_llm_qwen                      0.024   0.290  ...  0.489     0.145
+rules       held-out corruption (mean of 5)      0.329   0.334  ...  0.620     0.094
+            in_dist                              0.770   0.246  ...  0.576     0.094
+            unseen_llm_nano                      0.000   0.000  ...  0.453     0.094
+            unseen_llm_qwen                      0.013   0.097  ...  0.501     0.094
+text        held-out corruption (mean of 5)      0.200   0.001  ...  0.503     0.000
+            in_dist                              0.999   0.293  ...  0.648     0.000
+            unseen_llm_nano                      1.000   0.810  ...  1.000     0.000
+            unseen_llm_qwen                      1.000   0.452  ...  0.990     0.000
+tfidf_lr    held-out corruption (mean of 5)      0.168   0.048  ...  0.499     0.042
+            in_dist                              0.913   0.496  ...  0.762     0.061
+            unseen_llm_nano                      0.654   0.993  ...  0.997     0.064
+            unseen_llm_qwen                      0.178   0.968  ...  0.989     0.056
+
+[24 rows x 5 columns]
+                                   TF-IDF + LR (baseline)  Rules only (baseline)  Consistency anomaly  Consistency XGB  Text (DistilBERT+style)  Combined
+fake_type                                                                                                                                                
+Date overlap (in-dist.)                             0.067                  0.113                0.109            0.451                    0.000     0.356
+Title inflation (in-dist.)                          0.560                  0.171                0.282            0.809                    0.000     0.776
+Skill mismatch (in-dist.)                           0.078                  0.089                0.071            0.142                    0.000     0.122
+Duplicated desc. (in-dist.)                         0.073                  0.416                0.156            0.953                    0.002     0.953
+Claim inflation (in-dist.)                          0.662                  0.880                0.336            0.882                    0.002     0.882
+LLM: GPT-4o-mini (in-dist.)                         1.000                  0.047                0.005            0.998                    1.000     1.000
+LLM: GPT-5-nano (in-dist.)                          1.000                  0.000                0.000            0.937                    1.000     0.997
+LLM: Qwen2.5-0.5B (in-dist.)                        1.000                  0.097                0.032            0.484                    0.968     0.968
+Date overlap (held out)                             0.047                  0.113                0.109            0.109                    0.000     0.104
+Title inflation (held out)                          0.033                  0.171                0.282            0.138                    0.000     0.151
+Skill mismatch (held out)                           0.049                  0.089                0.071            0.096                    0.000     0.082
+Duplicated desc. (held out)                         0.044                  0.416                0.156            0.191                    0.002     0.207
+Claim inflation (held out)                          0.064                  0.880                0.336            0.138                    0.002     0.160
+LLM: GPT-5-nano (unseen)                            0.993                  0.000                0.000            0.747                    0.810     0.907
+LLM: Qwen2.5-0.5B (unseen)                          0.968                  0.097                0.032            0.290                    0.452     0.355
+Real resumes: false-positive rate                   0.061                  0.094                0.052            0.143                    0.000     0.133
+variant                  combined  combined OR anomaly>=0.97 (post-hoc)
+scenario                                                               
+holdout_claim_inflation     0.164                                 0.292
+holdout_date_overlap        0.130                                 0.151
+holdout_dup_description     0.212                                 0.238
+holdout_skill_mismatch      0.094                                 0.121
+holdout_title_inflation     0.173                                 0.296
+in_dist                     0.795                                 0.795
+unseen_llm_nano             0.587                                 0.565
+unseen_llm_qwen             0.061                                 0.055
+done in_dist
+done holdout_date_overlap
+done holdout_title_inflation
+done holdout_skill_mismatch
+done holdout_dup_description
+done holdout_claim_inflation
+done unseen_llm_nano
+done unseen_llm_qwen
+done in_dist
+done holdout_date_overlap
+done holdout_title_inflation
+done holdout_skill_mismatch
+done holdout_dup_description
+done holdout_claim_inflation
+done unseen_llm_nano
+done unseen_llm_qwen
+done in_dist
+done holdout_date_overlap
+done holdout_title_inflation
+done holdout_skill_mismatch
+done holdout_dup_description
+done holdout_claim_inflation
+done unseen_llm_nano
+done unseen_llm_qwen
+done in_dist
+done holdout_date_overlap
+done holdout_title_inflation
+done holdout_skill_mismatch
+done holdout_dup_description
+done holdout_claim_inflation
+done unseen_llm_nano
+done unseen_llm_qwen
+done in_dist
+done holdout_date_overlap
+done holdout_title_inflation
+done holdout_skill_mismatch
+done holdout_dup_description
+done holdout_claim_inflation
+done unseen_llm_nano
+done unseen_llm_qwen
+done in_dist
+done holdout_date_overlap
+done holdout_title_inflation
+done holdout_skill_mismatch
+done holdout_dup_description
+done holdout_claim_inflation
+done unseen_llm_nano
+done unseen_llm_qwen
+done in_dist
+done holdout_date_overlap
+done holdout_title_inflation
+done holdout_skill_mismatch
+done holdout_dup_description
+done holdout_claim_inflation
+done unseen_llm_nano
+done unseen_llm_qwen
+                                                    f1                                                  auc                                        
+group                                     heldout_mean in_dist unseen_llm_nano unseen_llm_qwen heldout_mean in_dist unseen_llm_nano unseen_llm_qwen
+variant                                                                                                                                            
+full model (v3, LR fusion)                       0.155   0.795           0.587           0.061        0.535   0.876           0.947           0.730
+- text score                                     0.141   0.798           0.502           0.046        0.494   0.872           0.877           0.492
+- consistency XGB score                          0.315   0.680           0.419           0.101        0.681   0.777           0.843           0.928
+- anomaly score                                  0.132   0.796           0.598           0.061        0.498   0.875           0.955           0.727
+text only via fusion                             0.150   0.534           0.555           0.129        0.505   0.646           1.000           0.990
+v2: XGB stacker on all features                  0.147   0.803           0.539           0.036        0.529   0.882           0.911           0.517
+v1: v2 + text model trained on all labels        0.153   0.805           0.513           0.050        0.524   0.882           0.892           0.526
+explanations naming the true cause (auto-check): 0.76 of 25 fakes; 5 false positives in sample
+                          n  fpr_combined  fpr_text  fpr_tfidf
+category                                                      
+BUSINESS-DEVELOPMENT    119         0.227     0.000      0.067
+HEALTHCARE              115         0.191     0.000      0.087
+TEACHER                 102         0.186     0.000      0.039
+DIGITAL-MEDIA            96         0.177     0.000      0.104
+AGRICULTURE              63         0.159     0.000      0.032
+INFORMATION-TECHNOLOGY  120         0.150     0.008      0.075
+SALES                   116         0.147     0.000      0.026
+HR                      110         0.145     0.000      0.045
+FITNESS                 117         0.145     0.000      0.060
+APPAREL                  97         0.144     0.000      0.062
+CONSTRUCTION            112         0.134     0.000      0.116
+DESIGNER                107         0.131     0.000      0.047
+FINANCE                 118         0.127     0.000      0.093
+BANKING                 115         0.122     0.000      0.061
+CONSULTANT              115         0.122     0.000      0.052
+ADVOCATE                118         0.119     0.000      0.102
+CHEF                    118         0.119     0.000      0.059
+PUBLIC-RELATIONS        111         0.108     0.000      0.045
+AVIATION                117         0.094     0.000      0.017
+ARTS                    103         0.087     0.000      0.049
+ACCOUNTANT              118         0.085     0.000      0.051
+AUTOMOBILE               36         0.083     0.000      0.028
+ENGINEERING             118         0.076     0.000      0.034
+BPO                      22         0.000     0.000      0.136
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+emb 0
+done llm_nano
+done llm_nano_humanized
+done llm_qwen
+done llm_qwen_humanized
+                                        auc                 f1          precision             recall         
+variant                           humanized original humanized original humanized original humanized original
+generator model                                                                                              
+llm_nano  Combined                    0.889    0.947     0.509    0.587     0.386    0.435     0.743    0.907
+          Consistency XGB             0.783    0.878     0.390    0.502     0.305    0.378     0.540    0.747
+          Consistency anomaly         0.245    0.130     0.000    0.000     0.000    0.000     0.000    0.000
+          Rules only (baseline)       0.460    0.453     0.015    0.000     0.017    0.000     0.013    0.000
+          TF-IDF + LR (baseline)      0.994    0.997     0.787    0.788     0.653    0.654     0.990    0.993
+          Text (DistilBERT+style)     0.997    1.000     0.630    0.895     1.000    1.000     0.460    0.810
+llm_qwen  Combined                    0.616    0.730     0.061    0.061     0.034    0.034     0.355    0.355
+          Consistency XGB             0.452    0.489     0.050    0.045     0.027    0.024     0.323    0.290
+          Consistency anomaly         0.373    0.363     0.012    0.012     0.008    0.008     0.032    0.032
+          Rules only (baseline)       0.517    0.501     0.030    0.022     0.017    0.013     0.129    0.097
+          TF-IDF + LR (baseline)      0.985    0.989     0.283    0.300     0.168    0.178     0.903    0.968
+          Text (DistilBERT+style)     0.982    0.990     0.368    0.622     1.000    1.000     0.226    0.452

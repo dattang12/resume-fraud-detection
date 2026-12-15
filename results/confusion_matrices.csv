@@ -1,0 +1,9 @@
+scenario,model,TN (real kept),FP (real flagged),FN (fake missed),TP (fake flagged)
+in_dist,Combined,2152,331,862,2319
+in_dist,Text (DistilBERT+style),2482,1,2249,932
+in_dist,Consistency XGB,2128,355,829,2352
+in_dist,TF-IDF + LR (baseline),2332,151,1602,1579
+unseen_llm_nano,Combined,2129,354,28,272
+unseen_llm_nano,Text (DistilBERT+style),2483,0,57,243
+unseen_llm_nano,Consistency XGB,2114,369,76,224
+unseen_llm_nano,TF-IDF + LR (baseline),2325,158,2,298

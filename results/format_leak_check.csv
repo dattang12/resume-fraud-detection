@@ -1,0 +1,6 @@
+check,description,roc_auc_real_vs_llm
+shape_char_1to4,"letters->a, digits->0, space runs as tokens; char 1-4-grams",0.993
+shape_word_1to3,"same shape text, word 1-3-grams",0.998
+shape_ws_normalized,shape after collapsing all whitespace; char 1-5-grams,0.99
+shape_ws_and_punct_removed,"as above, also removing . , ; :",0.986
+length_only,document length (shorter = more likely LLM),0.826

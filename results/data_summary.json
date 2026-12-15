@@ -1,0 +1,11 @@
+{
+ "real": 2483,
+ "llm_gpt": 600,
+ "date_overlap": 450,
+ "title_inflation": 450,
+ "skill_mismatch": 450,
+ "dup_description": 450,
+ "claim_inflation": 450,
+ "llm_nano": 300,
+ "llm_qwen": 31
+}

@@ -1,0 +1,9 @@
+component,settings,how chosen
+TF-IDF + LR,"word 1-2-grams, min_df=2, max_features=50,000, sublinear tf; LR C=4, class_weight=balanced; first 2,500 chars","common defaults, not tuned"
+Rules,"5 rules; threshold = max(hand-set floor, 97th percentile of real training resumes); floors: overlap 6 mo, claim gap 5 yr, level jump 3, desc. Jaccard 0.5, low-sim skills 3",floors set by hand before experiments; percentile chosen to cap FPR at a few %
+Consistency anomaly,12 features; s_c = -log(1 - pct_c) with pct clipped at 0.999; flag at 95th percentile of real,no labels used; 95% = 5% FPR budget by design
+Consistency XGB,"300 trees, depth 4, learning rate 0.08, subsample 0.9, colsample 0.8, scale_pos_weight = n_real/n_fake","standard settings, not tuned (no separate validation set)"
+Text model,"frozen distilbert-base-uncased, mean pooling, max 384 tokens of first 2,500 chars + 11 stylometry features; standardized; LR C=0.05, balanced",small C because 779 features vs ~3k rows; not tuned
+Fusion,"LR (C=1, balanced) on logits of 3 scores; training scores out-of-fold (3-fold GroupKFold inside the training set)",out-of-fold scores avoid stacking on overfit scores
+Skill similarity,all-MiniLM-L6-v2 cosine between each skill and best 300-char chunk of experience text; 'low' < 0.15,set by inspection
+Protocol,5-fold GroupKFold by source resume; decision threshold 0.5 (0.95 for anomaly),group split prevents leakage
